@@ -86,7 +86,7 @@ const ContactPage = () => {
                     <MapPin size={20} className="text-gold" />
                   </div>
                   <div className="space-y-1">
-                    <h4 className="text-white font-bold tracking-wider uppercase text-sm">Location</h4>
+                    <h4 className="text-foreground font-bold tracking-wider uppercase text-sm">Location</h4>
                     <p className="text-foreground/60 leading-relaxed text-sm">{SITE_DATA.address}</p>
                   </div>
                 </li>
@@ -96,7 +96,7 @@ const ContactPage = () => {
                     <Phone size={20} className="text-gold" />
                   </div>
                   <div className="space-y-1">
-                    <h4 className="text-white font-bold tracking-wider uppercase text-sm">Direct Line</h4>
+                    <h4 className="text-foreground font-bold tracking-wider uppercase text-sm">Direct Line</h4>
                     <p className="text-foreground/60 text-sm">{SITE_DATA.phone}</p>
                   </div>
                 </li>
@@ -106,7 +106,7 @@ const ContactPage = () => {
                     <Mail size={20} className="text-gold" />
                   </div>
                   <div className="space-y-1">
-                    <h4 className="text-white font-bold tracking-wider uppercase text-sm">Email</h4>
+                    <h4 className="text-foreground font-bold tracking-wider uppercase text-sm">Email</h4>
                     <p className="text-foreground/60 text-sm">{SITE_DATA.email}</p>
                   </div>
                 </li>
@@ -116,7 +116,7 @@ const ContactPage = () => {
                     <Clock size={20} className="text-gold" />
                   </div>
                   <div className="space-y-1">
-                    <h4 className="text-white font-bold tracking-wider uppercase text-sm">Working Hours</h4>
+                    <h4 className="text-foreground font-bold tracking-wider uppercase text-sm">Working Hours</h4>
                     <p className="text-foreground/60 text-sm">{SITE_DATA.openingHours}</p>
                   </div>
                 </li>
@@ -138,7 +138,7 @@ const ContactPage = () => {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="Jane Doe"
-                      className={`w-full bg-transparent border ${errors.name ? 'border-red-500/50 focus:border-red-500' : 'border-gold/20 focus:border-gold'} px-6 py-4 outline-none transition-colors font-sans text-white rounded-none`}
+                      className={`w-full bg-transparent border ${errors.name ? 'border-red-500/50 focus:border-red-500' : 'border-gold/20 focus:border-gold'} px-6 py-4 outline-none transition-colors font-sans text-foreground rounded-none`}
                     />
                     {errors.name && <span className="text-red-500 text-xs ml-1">{errors.name}</span>}
                   </div>
@@ -150,7 +150,7 @@ const ContactPage = () => {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="jane@example.com"
-                      className={`w-full bg-transparent border ${errors.email ? 'border-red-500/50 focus:border-red-500' : 'border-gold/20 focus:border-gold'} px-6 py-4 outline-none transition-colors font-sans text-white rounded-none`}
+                      className={`w-full bg-transparent border ${errors.email ? 'border-red-500/50 focus:border-red-500' : 'border-gold/20 focus:border-gold'} px-6 py-4 outline-none transition-colors font-sans text-foreground rounded-none`}
                     />
                     {errors.email && <span className="text-red-500 text-xs ml-1">{errors.email}</span>}
                   </div>
@@ -165,7 +165,7 @@ const ContactPage = () => {
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="+91 98765 43210"
-                      className={`w-full bg-transparent border ${errors.phone ? 'border-red-500/50 focus:border-red-500' : 'border-gold/20 focus:border-gold'} px-6 py-4 outline-none transition-colors font-sans text-white rounded-none`}
+                      className={`w-full bg-transparent border ${errors.phone ? 'border-red-500/50 focus:border-red-500' : 'border-gold/20 focus:border-gold'} px-6 py-4 outline-none transition-colors font-sans text-foreground rounded-none`}
                     />
                     {errors.phone && <span className="text-red-500 text-xs ml-1">{errors.phone}</span>}
                   </div>
@@ -176,7 +176,7 @@ const ContactPage = () => {
                         name="inquiryType"
                         value={formData.inquiryType}
                         onChange={handleChange}
-                        className="w-full bg-black border border-gold/20 focus:border-gold px-6 py-4 outline-none transition-colors font-sans text-white rounded-none appearance-none"
+                        className="w-full bg-background border border-gold/20 focus:border-gold px-6 py-4 outline-none transition-colors font-sans text-foreground rounded-none appearance-none"
                       >
                         <option>General Inquiry</option>
                         <option>Bespoke Design</option>
@@ -195,7 +195,7 @@ const ContactPage = () => {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="How can we assist you today?"
-                    className={`w-full h-40 bg-transparent border ${errors.message ? 'border-red-500/50 focus:border-red-500' : 'border-gold/20 focus:border-gold'} px-6 py-4 outline-none transition-colors font-sans text-white rounded-none resize-none`}
+                    className={`w-full h-40 bg-transparent border ${errors.message ? 'border-red-500/50 focus:border-red-500' : 'border-gold/20 focus:border-gold'} px-6 py-4 outline-none transition-colors font-sans text-foreground rounded-none resize-none`}
                   ></textarea>
                   {errors.message && <span className="text-red-500 text-xs ml-1">{errors.message}</span>}
                 </div>
@@ -223,9 +223,9 @@ const ContactPage = () => {
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === index ? null : index)}
-                  className="w-full flex items-center justify-between p-6 text-left hover:bg-white/5 transition-colors"
+                  className="w-full flex items-center justify-between p-6 text-left hover:bg-foreground/5 transition-colors"
                 >
-                  <span className="font-serif text-lg text-white font-bold">{faq.question}</span>
+                  <span className="font-serif text-lg text-foreground font-bold">{faq.question}</span>
                   <ChevronDown className={`text-gold transition-transform duration-300 ${openFaq === index ? 'rotate-180' : ''}`} size={20} />
                 </button>
                 <AnimatePresence>

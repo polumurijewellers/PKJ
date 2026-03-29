@@ -14,9 +14,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "primary", size = "md", children, ...props }, ref) => {
     const variants = {
       primary: "bg-gold text-background hover:bg-gold-light shadow-[0_0_15px_rgba(212,175,55,0.3)]",
-      secondary: "bg-secondary text-foreground hover:bg-white/10",
+      secondary: "bg-secondary text-foreground hover:bg-foreground/10",
       outline: "border-2 border-gold text-gold hover:bg-gold hover:text-background",
-      ghost: "text-foreground hover:bg-white/5",
+      ghost: "text-foreground hover:bg-foreground/5",
     };
 
     const sizes = {

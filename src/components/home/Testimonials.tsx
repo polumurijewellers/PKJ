@@ -27,7 +27,7 @@ const testimonials = [
 
 const Testimonials = () => {
   return (
-    <section className="py-24 px-6 bg-[#050505] border-y border-gold/5 relative overflow-hidden">
+    <section className="py-24 px-6 bg-background border-y border-gold/10 relative overflow-hidden">
       {/* Decorative quotes */}
       <Quote className="absolute top-10 left-10 text-gold/5 w-40 h-40 -rotate-12" />
       <Quote className="absolute bottom-10 right-10 text-gold/5 w-40 h-40 rotate-168" />

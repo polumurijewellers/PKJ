@@ -53,7 +53,7 @@ const CartPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-black pt-32 pb-20 px-6 font-sans">
+    <div className="min-h-screen bg-background pt-32 pb-20 px-6 font-sans">
       <div className="max-w-7xl mx-auto space-y-16">
         
         <div className="flex flex-col md:flex-row justify-between items-end gap-6">
@@ -123,7 +123,7 @@ const CartPage = () => {
               <div className="space-y-4">
                 <div className="flex justify-between text-sm">
                   <span className="text-foreground/60 uppercase tracking-widest">Subtotal</span>
-                  <span className="text-white">₹{totalPrice.toLocaleString()}</span>
+                  <span className="text-foreground">₹{totalPrice.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-foreground/60 uppercase tracking-widest">Shipping</span>

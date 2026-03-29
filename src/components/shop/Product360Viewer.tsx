@@ -33,9 +33,9 @@ const Product360Viewer = ({ image }: Product360ViewerProps) => {
       </Canvas>
 
       <div className="absolute bottom-6 inset-x-0 flex justify-center pointer-events-none">
-        <div className="bg-black/40 backdrop-blur-md px-4 py-2 border border-gold/20 flex items-center space-x-3 opacity-0 group-hover:opacity-100 transition-opacity">
+        <div className="bg-background/40 backdrop-blur-md px-4 py-2 border border-gold/20 flex items-center space-x-3 opacity-0 group-hover:opacity-100 transition-opacity">
           <div className="w-2 h-2 rounded-full bg-gold animate-pulse" />
-          <span className="text-[10px] uppercase font-sans tracking-[0.2em] text-white/80">
+          <span className="text-[10px] uppercase font-sans tracking-[0.2em] text-foreground/80">
             360° Interactive View
           </span>
         </div>

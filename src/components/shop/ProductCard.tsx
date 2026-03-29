@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 
 import { useCart } from "@/context/CartContext";
 import { useFavorites } from "@/context/FavoritesContext";
+import { useCurrency } from "@/context/CurrencyContext";
 
 export interface Product {
   id: string;
@@ -26,6 +27,7 @@ interface ProductCardProps {
 const ProductCard = ({ product }: ProductCardProps) => {
   const { addToCart } = useCart();
   const { isFavorite, addToFavorites, removeFromFavorites } = useFavorites();
+  const { formatPrice } = useCurrency();
   
   const favorite = isFavorite(product.id);
 
@@ -55,7 +57,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
         {/* Action Buttons Overlay */}
         <div className="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-500 flex flex-col space-y-2">
           <Link href={`/try-on?item=${product.id}`}>
-            <button className="w-full bg-black/60 backdrop-blur-md border border-gold/40 text-gold py-2 text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-gold hover:text-black transition-all flex items-center justify-center space-x-2">
+            <button className="w-full bg-background/60 backdrop-blur-md border border-gold/40 text-gold py-2 text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-gold hover:text-black transition-all flex items-center justify-center space-x-2">
               <Camera size={14} />
               <span>Virtual Try-On</span>
             </button>
@@ -70,7 +72,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
             </button>
             <button 
               onClick={() => favorite ? removeFromFavorites(product.id) : addToFavorites(product)}
-              className="w-10 h-10 bg-background/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-foreground hover:text-red-500 transition-all"
+              className="w-10 h-10 bg-background/60 backdrop-blur-md border border-foreground/20 flex items-center justify-center text-foreground hover:text-red-500 transition-all"
             >
               <Heart size={16} className={favorite ? "fill-red-500 text-red-500" : ""} />
             </button>
@@ -84,7 +86,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
         <Link href={`/shop/${product.id}`} className="hover:text-gold transition-colors">
           <h3 className="text-lg font-serif font-bold uppercase tracking-wider truncate">{product.name}</h3>
         </Link>
-        <p className="text-gold font-sans font-medium">₹{product.price.toLocaleString()}</p>
+        <p className="text-gold font-sans font-medium">{formatPrice(product.price)}</p>
       </div>
     </motion.div>
   );

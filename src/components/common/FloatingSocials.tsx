@@ -36,11 +36,12 @@ const FloatingSocials = () => {
             rel="noopener noreferrer"
             initial={{ opacity: 0, scale: 0.8, x: 20 }}
             animate={{ opacity: 1, scale: 1, x: 0 }}
-            whileHover={{ scale: 1.1, backgroundColor: "#E1306C" }}
-            className="w-14 h-14 rounded-full bg-black/40 backdrop-blur-xl border border-white/10 flex items-center justify-center text-white shadow-2xl transition-all group"
+            whileHover={{ scale: 1.1 }}
+            style={{ backgroundColor: "#E1306C" }}
+            className="w-14 h-14 rounded-full border border-white/20 flex items-center justify-center text-white shadow-2xl transition-all group"
           >
             <InstagramIcon className="group-hover:scale-110 transition-transform" />
-            <span className="absolute right-full mr-4 px-3 py-1 bg-black/60 backdrop-blur-md text-[10px] uppercase tracking-widest text-white rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+            <span className="absolute right-full mr-4 px-3 py-1 bg-background/90 backdrop-blur-md text-[10px] uppercase tracking-widest text-foreground rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-lg">
               Instagram
             </span>
           </motion.a>
@@ -53,11 +54,12 @@ const FloatingSocials = () => {
             initial={{ opacity: 0, scale: 0.8, x: 20 }}
             animate={{ opacity: 1, scale: 1, x: 0 }}
             transition={{ delay: 0.1 }}
-            whileHover={{ scale: 1.1, backgroundColor: "#25D366" }}
-            className="w-14 h-14 rounded-full bg-black/40 backdrop-blur-xl border border-white/10 flex items-center justify-center text-white shadow-2xl transition-all group"
+            whileHover={{ scale: 1.1 }}
+            style={{ backgroundColor: "#25D366" }}
+            className="w-14 h-14 rounded-full border border-white/20 flex items-center justify-center text-white shadow-2xl transition-all group"
           >
             <WhatsAppIcon className="group-hover:scale-110 transition-transform" />
-            <span className="absolute right-full mr-4 px-3 py-1 bg-black/60 backdrop-blur-md text-[10px] uppercase tracking-widest text-white rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+            <span className="absolute right-full mr-4 px-3 py-1 bg-background/90 backdrop-blur-md text-[10px] uppercase tracking-widest text-foreground rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-lg">
               WhatsApp
             </span>
           </motion.a>
@@ -69,7 +71,7 @@ const FloatingSocials = () => {
             animate={{ opacity: 1, scale: 1, x: 0 }}
             transition={{ delay: 0.2 }}
             whileHover={{ scale: 1.1, backgroundColor: "rgba(212,175,55,1)", color: "black" }}
-            className="w-14 h-14 rounded-full bg-black/40 backdrop-blur-xl border border-gold/40 flex items-center justify-center text-gold shadow-2xl transition-all group"
+            className="w-14 h-14 rounded-full bg-background/40 backdrop-blur-xl border border-gold/40 flex items-center justify-center text-gold shadow-2xl transition-all group"
           >
             <ArrowUp size={24} />
           </motion.button>

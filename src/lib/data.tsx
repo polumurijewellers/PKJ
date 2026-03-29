@@ -2,11 +2,14 @@ import { Mail, Phone, MapPin, Globe, Share2, Users } from "lucide-react";
 
 export const SITE_DATA = {
   name: "PKJ",
-  title: "PKJ Fine Jewellery | Elegance Personified",
+  title: "Polumuri Fine Jewellery | Elegance Personified",
   description: "Experience the pinnacle of luxury with PKJ's handcrafted jewellery. Virtual try-on, 360 views, and bespoke designs.",
-  keywords: "jewellery, luxury, gold, diamonds, virtual try-on, bespoke jewellery, fine jewellery, PKJ, Mangalavaripeta, Rajamahendravaram, Andhra Pradesh, Kakinada, East Godavari, Polumuri Jewellers, Samarlakota ",
+  // keywords: "jewellery, luxury, gold, diamonds, virtual try-on, bespoke jewellery, fine jewellery, PKJ, Mangalavaripeta, Rajamahendravaram, Andhra Pradesh, Kakinada, East Godavari, Polumuri Jewellers, Samarlakota ",
+
+  keywords: "Polumuri Jewellers, PKJ Jewellery, Jewellery shop in Rajamahendravaram, Gold jewellery in Rajahmundry, Diamond jewellery Andhra Pradesh, Luxury jewellery store East Godavari, Jewellery shop in Mangalavaripeta, Best jewellery shop in Rajamahendravaram, Gold shop near Kakinada, Jewellery stores in Samarlakota, East Godavari gold jewellery,Andhra Pradesh jewellery stores",
+
   logoText: "PKJ",
-  subLogoText: "Fine Jewellery",
+  subLogoText: "Polumuri Jewellery",
   whatsappNumber: "+91 9959420310",
   email: "polumuri.jewellers02@gmail.com",
   phone: "+91 9959420310",

@@ -101,7 +101,7 @@ export default function Home() {
             </div>
             <div className="glass-card px-8 py-6 rounded-2xl flex flex-col items-center md:items-start shrink-0">
                <div className="flex items-center space-x-2 mb-1">
-                 <span className="text-3xl font-serif font-bold text-white">{SITE_DATA.googleReviews.rating}</span>
+                 <span className="text-3xl font-serif font-bold text-foreground">{SITE_DATA.googleReviews.rating}</span>
                  <div className="flex">
                     {[...Array(5)].map((_, i) => (
                       <Sparkles key={i} size={14} className="text-gold fill-gold" />
@@ -122,7 +122,7 @@ export default function Home() {
                 className="glass-card p-10 space-y-6"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-white font-serif font-bold text-xl italic">{review.name}</span>
+                  <span className="text-foreground font-serif font-bold text-xl italic">{review.name}</span>
                   <div className="flex space-x-1">
                     {[...Array(review.rating)].map((_, j) => (
                       <Sparkles key={j} size={12} className="text-gold fill-gold" />
@@ -139,7 +139,7 @@ export default function Home() {
 
 
       {/* Newsletter / Brand Values */}
-      <section className="py-24 px-6 bg-[#050505] text-center border-t border-gold/10">
+      <section className="py-24 px-6 bg-background text-center border-t border-gold/10">
         <div className="max-w-2xl mx-auto space-y-8">
           <h2 className="text-3xl md:text-5xl font-serif font-bold italic gold-gradient">Join the {SITE_DATA.name} Circle</h2>
           <p className="text-foreground/60 font-sans">Be the first to know about new collections, exclusive events, and the artistry behind our pieces.</p>
@@ -147,7 +147,7 @@ export default function Home() {
             <input
               type="email"
               placeholder="Your Email Address"
-              className="flex-1 bg-white/5 border border-gold/20 px-6 py-4 outline-none focus:border-gold transition-colors font-sans text-foreground"
+              className="flex-1 bg-foreground/5 border border-gold/20 px-6 py-4 outline-none focus:border-gold transition-colors font-sans text-foreground"
             />
             <Button>Subscribe</Button>
           </div>

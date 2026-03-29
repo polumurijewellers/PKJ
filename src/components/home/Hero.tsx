@@ -1,17 +1,21 @@
-"use client";
-
 import React, { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Stage, PerspectiveCamera } from "@react-three/drei";
-import { motion } from "framer-motion";
+import { OrbitControls, PerspectiveCamera } from "@react-three/drei";
+import { motion, useScroll, useTransform } from "framer-motion";
 import Button from "@/components/common/Button";
-import Text3DModel from "./Text3DModel";
 import DiamondRain from "./DiamondRain";
+import AILogo3D from "./AILogo3D";
 import { SITE_DATA } from "@/lib/data";
 import Link from "next/link";
 
 const Hero = () => {
   const { hero } = SITE_DATA;
+  const { scrollY } = useScroll();
+  
+  const y1 = useTransform(scrollY, [0, 500], [0, 200]);
+  const y2 = useTransform(scrollY, [0, 500], [0, -150]);
+  const opacity = useTransform(scrollY, [0, 300], [1, 0]);
+  const scale = useTransform(scrollY, [0, 300], [1, 1.1]);
 
   return (
     <section className="relative w-full h-screen flex flex-col items-center justify-center overflow-hidden bg-background pt-20">
@@ -24,6 +28,7 @@ const Hero = () => {
       <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center z-10">
         {/* Left Content */}
         <motion.div
+          style={{ y: y1, opacity }}
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
@@ -67,34 +72,28 @@ const Hero = () => {
           </div>
         </motion.div>
 
-        {/* Right 3D Content */}
+        {/* Right 3D Content - Shader Processed AI Logo */}
         <motion.div
+          style={{ y: y2, scale, opacity }}
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.5, ease: "easeOut" }}
           className="relative h-[400px] md:h-[600px] w-full cursor-grab active:cursor-grabbing"
         >
-          <Canvas shadows dpr={[1, 2]}>
-            <PerspectiveCamera makeDefault position={[0, 0, 5]} fov={50} />
-            <ambientLight intensity={0.5} />
-            <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} intensity={1} castShadow />
-            <pointLight position={[-10, -10, -10]} color="#d4af37" intensity={0.5} />
-            
+          <Canvas dpr={[1, 2]}>
+            <PerspectiveCamera makeDefault position={[0, 0, 4]} fov={50} />
+            <ambientLight intensity={1} />
             <Suspense fallback={null}>
-              <Stage environment="city" intensity={0.5}>
-                <Text3DModel text={SITE_DATA.name} />
-              </Stage>
+              <AILogo3D />
               <OrbitControls 
                 enableZoom={false} 
                 enablePan={false}
-                autoRotate
-                autoRotateSpeed={0.5}
               />
             </Suspense>
           </Canvas>
 
           {/* 3D Hint */}
-          <div className="absolute bottom-4 right-4 flex items-center space-x-2 text-[10px] uppercase tracking-widest text-gold/40 animate-pulse font-sans">
+          <div className="absolute bottom-4 right-4 flex items-center space-x-2 text-[10px] uppercase tracking-widest text-gold/40 animate-pulse font-sans pointer-events-none">
             <span>Drag to Explore 360°</span>
           </div>
         </motion.div>

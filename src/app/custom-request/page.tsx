@@ -58,11 +58,11 @@ const CustomRequestPage = () => {
           >
             <form className="space-y-8">
               <div className="space-y-4">
-                <h3 className="text-2xl font-serif font-bold text-white italic">Start Your Journey</h3>
+                <h3 className="text-2xl font-serif font-bold text-foreground italic">Start Your Journey</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <label className="text-[10px] uppercase tracking-widest text-gold font-bold">Category</label>
-                    <select className="w-full bg-white/5 border border-white/10 px-4 py-3 outline-none focus:border-gold transition-colors text-white appearance-none">
+                    <select className="w-full bg-foreground/5 border border-foreground/10 px-4 py-3 outline-none focus:border-gold transition-colors text-foreground appearance-none">
                       <option>Necklace</option>
                       <option>Earring</option>
                       <option>Ring</option>
@@ -72,7 +72,7 @@ const CustomRequestPage = () => {
                   </div>
                   <div className="space-y-2">
                     <label className="text-[10px] uppercase tracking-widest text-gold font-bold">Budget Range</label>
-                    <select className="w-full bg-white/5 border border-white/10 px-4 py-3 outline-none focus:border-gold transition-colors text-white appearance-none">
+                    <select className="w-full bg-foreground/5 border border-foreground/10 px-4 py-3 outline-none focus:border-gold transition-colors text-foreground appearance-none">
                       <option>₹5,000 - ₹10,000</option>
                       <option>₹10,000 - ₹25,000</option>
                       <option>₹25,000+</option>
@@ -86,15 +86,15 @@ const CustomRequestPage = () => {
                  <label className="text-[10px] uppercase tracking-widest text-gold font-bold">Upload Reference Images</label>
                  <div 
                   className={`w-full aspect-video border-2 border-dashed transition-all flex flex-col items-center justify-center space-y-4 cursor-pointer p-6 mt-2 ${
-                    dragActive ? "border-gold bg-gold/5" : "border-white/10 bg-white/5 hover:border-gold/30"
+                    dragActive ? "border-gold bg-gold/5" : "border-foreground/10 bg-foreground/5 hover:border-gold/30"
                   }`}
                   onDragOver={(e) => { e.preventDefault(); setDragActive(true); }}
                   onDragLeave={() => setDragActive(false)}
                  >
                     <Upload size={32} className="text-gold/40" />
                     <div className="text-center">
-                      <p className="text-sm font-sans text-white/80">Drag and drop your images here</p>
-                      <p className="text-[10px] uppercase tracking-widest text-white/40 mt-1">PNG, JPG or PDF up to 10MB</p>
+                      <p className="text-sm font-sans text-foreground/80">Drag and drop your images here</p>
+                      <p className="text-[10px] uppercase tracking-widest text-foreground/40 mt-1">PNG, JPG or PDF up to 10MB</p>
                     </div>
                     <Button variant="outline" size="sm" type="button">Select Files</Button>
                  </div>
@@ -102,7 +102,7 @@ const CustomRequestPage = () => {
 
               <div className="space-y-2">
                 <label className="text-[10px] uppercase tracking-widest text-gold font-bold">Design Description</label>
-                <textarea rows={4} className="w-full bg-white/5 border border-white/10 px-4 py-3 outline-none focus:border-gold transition-colors text-white resize-none" placeholder="Describe your dream piece..."></textarea>
+                <textarea rows={4} className="w-full bg-foreground/5 border border-foreground/10 px-4 py-3 outline-none focus:border-gold transition-colors text-foreground resize-none" placeholder="Describe your dream piece..."></textarea>
               </div>
 
               <Button size="lg" className="w-full flex items-center justify-center space-x-3">

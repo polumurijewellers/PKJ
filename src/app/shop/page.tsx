@@ -50,7 +50,7 @@ const ShopPage = () => {
               className={`px-8 py-3 text-[10px] uppercase font-bold tracking-[0.2em] border transition-all ${
                 selectedCategory === cat 
                 ? "bg-gold border-gold text-black shadow-[0_0_15px_rgba(212,175,55,0.2)]" 
-                : "border-white/10 text-foreground/40 hover:border-gold/30 hover:text-gold"
+                : "border-foreground/10 text-foreground/40 hover:border-gold/30 hover:text-gold"
               }`}
             >
               {cat}

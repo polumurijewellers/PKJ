@@ -19,16 +19,16 @@ const DiamondRain = () => {
 
   useEffect(() => {
     // Generate static random items only on the client to avoid hydration mismatch
-    const newItems: RainItem[] = Array.from({ length: 40 }).map((_, i) => {
+    const newItems: RainItem[] = Array.from({ length: 80 }).map((_, i) => {
       const types: ("diamond" | "sparkle" | "star")[] = ["diamond", "sparkle", "star"];
       return {
         id: i,
         type: types[Math.floor(Math.random() * types.length)],
         x: Math.random() * 100,
         delay: Math.random() * 10,
-        duration: 10 + Math.random() * 20, // 10s to 30s very slow, premium fall
-        size: 10 + Math.random() * 24, // 10px to 34px
-        opacity: 0.1 + Math.random() * 0.4, // 0.1 to 0.5 opacity for subtlety
+        duration: 5 + Math.random() * 30, // 5s to 35s speed variance for intense depth field
+        size: 15 + Math.random() * 30, // 15px to 45px (larger and more visible)
+        opacity: 0.2 + Math.random() * 0.6, // 0.2 to 0.8 opacity for brighter glow
       };
     });
     setItems(newItems);
@@ -61,9 +61,9 @@ const DiamondRain = () => {
             times: [0, 0.1, 0.9, 1], // Fade in quickly, fade out at end
           }}
         >
-          {item.type === "diamond" && <Diamond size={item.size} strokeWidth={1} className="fill-gold/10" />}
-          {item.type === "sparkle" && <Sparkles size={item.size} strokeWidth={1} />}
-          {item.type === "star" && <Star size={item.size} strokeWidth={1} className="fill-gold/20" />}
+          {item.type === "diamond" && <Diamond size={item.size} strokeWidth={1} className="fill-gold/10 drop-shadow-[0_0_12px_rgba(212,175,55,0.8)]" />}
+          {item.type === "sparkle" && <Sparkles size={item.size} strokeWidth={1} className="drop-shadow-[0_0_12px_rgba(255,255,255,0.9)]" />}
+          {item.type === "star" && <Star size={item.size} strokeWidth={1} className="fill-gold/20 drop-shadow-[0_0_12px_rgba(212,175,55,0.8)]" />}
         </motion.div>
       ))}
     </div>

@@ -39,9 +39,9 @@ const GalleryPage = () => {
                 alt={`Gallery Image ${i + 1}`}
                 className="w-full h-full object-cover rounded-lg opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
               />
-              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center backdrop-blur-md">
-                     <Maximize2 size={20} className="text-white" />
+              <div className="absolute inset-0 bg-background/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-full border border-foreground/20 flex items-center justify-center backdrop-blur-md">
+                     <Maximize2 size={20} className="text-foreground" />
                   </div>
               </div>
             </motion.div>
@@ -55,11 +55,11 @@ const GalleryPage = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-[200] bg-black/95 backdrop-blur-xl flex items-center justify-center p-6 md:p-20"
+              className="fixed inset-0 z-[200] bg-background/95 backdrop-blur-xl flex items-center justify-center p-6 md:p-20"
               onClick={() => setSelectedImage(null)}
             >
               <button 
-                className="absolute top-10 right-10 text-white/40 hover:text-white transition-colors"
+                className="absolute top-10 right-10 text-foreground/40 hover:text-foreground transition-colors"
                 onClick={() => setSelectedImage(null)}
               >
                 <X size={40} />

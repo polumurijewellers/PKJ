@@ -125,13 +125,13 @@ const VirtualTryOn = () => {
             <h2 className="text-3xl font-serif font-bold gold-gradient italic">Refine Your Look</h2>
             
             {/* Category Toggle */}
-            <div className="flex bg-white/5 p-1 rounded-none border border-gold/10">
+            <div className="flex bg-foreground/5 p-1 rounded-none border border-gold/10">
               {categories.map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
                   className={`flex-1 py-3 text-xs uppercase tracking-widest transition-all ${
-                    selectedCategory === cat ? "bg-gold text-black" : "text-foreground/40 hover:text-white"
+                    selectedCategory === cat ? "bg-gold text-black" : "text-foreground/40 hover:text-foreground"
                   }`}
                 >
                   {cat}
@@ -149,7 +149,7 @@ const VirtualTryOn = () => {
                     whileHover={{ scale: 1.05 }}
                     onClick={() => setSelectedItem(item)}
                     className={`cursor-pointer border transition-all p-2 ${
-                      selectedItem.id === item.id ? "border-gold bg-gold/5" : "border-white/10 hover:border-gold/30"
+                      selectedItem.id === item.id ? "border-gold bg-gold/5" : "border-foreground/10 hover:border-gold/30"
                     }`}
                   >
                     <img src={item.image} alt={item.name} className="w-full aspect-square object-cover mb-2" />
@@ -167,7 +167,7 @@ const VirtualTryOn = () => {
           <div className="relative aspect-video bg-[#111] overflow-hidden border border-gold/10 group">
             {/* Loading State */}
             {isLoading && (
-              <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/80 backdrop-blur-md">
+              <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-background/80 backdrop-blur-md">
                 <RefreshCw className="animate-spin text-gold mb-4" size={48} />
                 <p className="text-gold uppercase tracking-[0.3em] font-sans text-xs">Initializing AI Core...</p>
               </div>
@@ -177,8 +177,8 @@ const VirtualTryOn = () => {
             {error && (
               <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-red-900/20 backdrop-blur-md text-center p-10">
                 <Info className="text-red-500 mb-4" size={48} />
-                <h3 className="text-xl font-serif mb-2 text-white">Camera Access Required</h3>
-                <p className="text-white/60 text-sm mb-6 max-w-md">To experience virtual try-on, please enable camera access in your browser settings and refresh the page.</p>
+                <h3 className="text-xl font-serif mb-2 text-foreground">Camera Access Required</h3>
+                <p className="text-foreground/60 text-sm mb-6 max-w-md">To experience virtual try-on, please enable camera access in your browser settings and refresh the page.</p>
                 <Button onClick={() => window.location.reload()}>Refresh Page</Button>
               </div>
             )}
@@ -196,17 +196,17 @@ const VirtualTryOn = () => {
 
             {/* Overlay UI */}
             <div className="absolute top-6 right-6 flex space-x-4 opacity-0 group-hover:opacity-100 transition-opacity">
-              <button className="w-12 h-12 bg-black/50 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:bg-gold hover:text-black transition-all">
+              <button className="w-12 h-12 bg-background/50 backdrop-blur-md border border-foreground/20 flex items-center justify-center text-foreground hover:bg-gold hover:text-black transition-all">
                 <Download size={20} />
               </button>
-              <button className="w-12 h-12 bg-black/50 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:bg-gold hover:text-black transition-all">
+              <button className="w-12 h-12 bg-background/50 backdrop-blur-md border border-foreground/20 flex items-center justify-center text-foreground hover:bg-gold hover:text-black transition-all">
                 <Share2 size={20} />
               </button>
             </div>
 
-            <div className="absolute bottom-6 left-6 flex items-center space-x-3 bg-black/40 backdrop-blur-md px-4 py-2 border border-gold/20">
+            <div className="absolute bottom-6 left-6 flex items-center space-x-3 bg-background/40 backdrop-blur-md px-4 py-2 border border-gold/20">
               <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-              <span className="text-[10px] uppercase font-sans tracking-[0.2em] text-white/80">
+              <span className="text-[10px] uppercase font-sans tracking-[0.2em] text-foreground/80">
                 Real-time Face Mapping Active
               </span>
             </div>

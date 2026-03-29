@@ -36,7 +36,7 @@ const CollectionsPage = () => {
                 className="w-full h-full object-cover rounded-lg opacity-40 group-hover:opacity-100 group-hover:scale-105 transition-all duration-1000"
               />
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-8 space-y-6">
-                <h2 className="text-4xl md:text-5xl font-serif font-bold italic text-white drop-shadow-2xl">{col.title}</h2>
+                <h2 className="text-4xl md:text-5xl font-serif font-bold italic text-foreground drop-shadow-2xl">{col.title}</h2>
                 <p className="text-foreground/80 max-w-md text-lg leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500">{col.description}</p>
                  <Link href={col.href}>
                   <button className="px-8 py-3 border border-gold text-gold uppercase tracking-widest text-xs font-bold hover:bg-gold hover:text-black transition-all">

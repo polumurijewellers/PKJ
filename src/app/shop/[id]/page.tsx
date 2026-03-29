@@ -9,11 +9,13 @@ import Link from "next/link";
 import { Product } from "@/components/shop/ProductCard";
 import Button from "@/components/common/Button";
 import { useCart } from "@/context/CartContext";
+import { useCurrency } from "@/context/CurrencyContext";
 import { PRODUCTS } from "@/lib/data";
 
 const ProductDetailPage = ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = use(params);
   const { addToCart } = useCart();
+  const { formatPrice } = useCurrency();
   const product = PRODUCTS.find((p: any) => String(p.id) === String(id)) || PRODUCTS[0];
 
   return (
@@ -47,7 +49,7 @@ const ProductDetailPage = ({ params }: { params: Promise<{ id: string }> }) => {
                 </div>
               </div>
               <h1 className="text-4xl md:text-5xl font-serif font-bold italic leading-tight">{product.name}</h1>
-              <p className="text-3xl font-sans text-gold">₹{product.price.toLocaleString()}</p>
+              <p className="text-3xl font-sans text-gold">{formatPrice(product.price)}</p>
             </div>
 
             <p className="text-foreground/70 text-lg leading-relaxed font-sans">{product.description}</p>

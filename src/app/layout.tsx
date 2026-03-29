@@ -8,6 +8,8 @@ import { CartProvider } from "@/context/CartContext";
 import { FavoritesProvider } from "@/context/FavoritesContext";
 import FloatingSocials from "@/components/common/FloatingSocials";
 import Chatbot from "@/components/common/Chatbot";
+import Concierge from "@/components/common/Concierge";
+import { CurrencyProvider } from "@/context/CurrencyContext";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -93,19 +95,22 @@ export default function RootLayout({
         className={`${playfair.variable} ${poppins.variable} font-sans antialiased bg-background text-foreground selection:bg-gold selection:text-black`}
       >
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-          <FavoritesProvider>
-            <CartProvider>
-              <CustomCursor />
-              <Navbar />
-              <FloatingSocials />
-              <Chatbot />
-              <main className="min-h-screen">
-                {children}
-              </main>
-              <GlobalMap />
-              <Footer />
-            </CartProvider>
-          </FavoritesProvider>
+          <CurrencyProvider>
+            <FavoritesProvider>
+              <CartProvider>
+                <CustomCursor />
+                <Navbar />
+                <FloatingSocials />
+                <Chatbot />
+                <Concierge />
+                <main className="min-h-screen">
+                  {children}
+                </main>
+                <GlobalMap />
+                <Footer />
+              </CartProvider>
+            </FavoritesProvider>
+          </CurrencyProvider>
         </ThemeProvider>
       </body>
     </html>
