@@ -6,7 +6,7 @@ export const SITE_DATA = {
   description: "Experience the pinnacle of luxury with PKJ's handcrafted jewellery. Virtual try-on, 360 views, and bespoke designs.",
   // keywords: "jewellery, luxury, gold, diamonds, virtual try-on, bespoke jewellery, fine jewellery, PKJ, Mangalavaripeta, Rajamahendravaram, Andhra Pradesh, Kakinada, East Godavari, Polumuri Jewellers, Samarlakota ",
 
-  keywords: "Polumuri Jewellers, PKJ Jewellery, Jewellery shop in Rajamahendravaram, Gold jewellery in Rajahmundry, Diamond jewellery Andhra Pradesh, Luxury jewellery store East Godavari, Jewellery shop in Mangalavaripeta, Best jewellery shop in Rajamahendravaram, Gold shop near Kakinada, Jewellery stores in Samarlakota, East Godavari gold jewellery,Andhra Pradesh jewellery stores",
+  keywords: "Polumuri Jewellers, PKJ Jewellery, Jewellery shop in Rajamahendravaram, Gold jewellery in Rajahmundry, Diamond jewellery Andhra Pradesh, Luxury jewellery store East Godavari, Jewellery shop in Mangalavaripeta, Best jewellery shop in Rajamahendravaram, Gold shop near Kakinada, Jewellery stores in Samarlakota, East Godavari gold jewellery,Andhra Pradesh jewellery stores, Gold jewellery designs, Diamond rings and necklaces, Bridal jewellery collection, Wedding jewellery sets, Antique gold jewellery, Fine jewellery India, Virtual try-on jewellery India, Custom jewellery design, Bespoke jewellery  India, Luxury jewellery brand PKJ, Premium gold jewellery showroom, Polumuri Jewellers Rajamahendravaram, PKJ Jewellery East Godavari, Gold jewellery Mangalavaripeta Rajahmundry, Diamond jewellery Kakinada Andhra Pradesh, Best jewellery shop Samarlakota, Best jewellery shop in Rajamahendravaram, ",
 
   logoText: "PKJ",
   subLogoText: "Polumuri Jewellery",

@@ -18,21 +18,21 @@ const Hero = () => {
   const scale = useTransform(scrollY, [0, 300], [1, 1.1]);
 
   return (
-    <section className="relative w-full h-screen flex flex-col items-center justify-center overflow-hidden bg-background pt-20">
+    <section className="relative w-full min-h-screen lg:h-screen flex flex-col items-center justify-center overflow-hidden bg-background pt-20 lg:pt-20 pb-12 lg:pb-0">
       {/* Sentimental Falling Jewellery Background */}
       <DiamondRain />
 
       {/* Background radial gradient */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(212,175,55,0.1)_0%,_transparent_70%)] pointer-events-none z-0" />
 
-      <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center z-10">
+      <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center z-10">
         {/* Left Content */}
         <motion.div
           style={{ y: y1, opacity }}
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
-          className="flex flex-col space-y-8"
+          className="flex flex-col space-y-4 lg:space-y-8 order-2 lg:order-1"
         >
           <div className="space-y-2">
             <motion.span
@@ -43,7 +43,7 @@ const Hero = () => {
             >
               {hero.subtitle}
             </motion.span>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold leading-tight">
+            <h1 className="text-3xl md:text-7xl lg:text-8xl font-serif font-bold leading-tight">
               {hero.title} <br />
               <span className="gold-gradient">{hero.highlight}</span>
             </h1>
@@ -78,7 +78,7 @@ const Hero = () => {
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.5, ease: "easeOut" }}
-          className="relative h-[400px] md:h-[600px] w-full cursor-grab active:cursor-grabbing"
+          className="relative h-[250px] md:h-[400px] lg:h-[600px] w-full cursor-grab active:cursor-grabbing order-1 lg:order-2"
         >
           <Canvas dpr={[1, 2]}>
             <PerspectiveCamera makeDefault position={[0, 0, 4]} fov={50} />

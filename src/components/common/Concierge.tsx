@@ -66,7 +66,7 @@ const Concierge = () => {
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="w-full max-w-xl bg-background border border-gold/20 rounded-3xl overflow-hidden relative shadow-2xl"
+            className="w-full max-w-xl max-h-[90vh] overflow-y-auto bg-background border border-gold/20 rounded-3xl relative shadow-2xl"
           >
             <button
               onClick={() => setIsOpen(false)}

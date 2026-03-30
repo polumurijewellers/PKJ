@@ -77,7 +77,7 @@ const Navbar = () => {
           {mounted && (
             <button
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="text-foreground/80 hover:text-gold transition-colors"
+              className="text-foreground/80 hover:text-gold transition-colors hidden sm:block"
               aria-label="Toggle Theme"
             >
               {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
@@ -88,7 +88,7 @@ const Navbar = () => {
             <select
               value={currency}
               onChange={(e) => setCurrency(e.target.value as any)}
-              className="bg-transparent text-[10px] font-bold tracking-widest uppercase text-gold/60 focus:outline-none cursor-pointer hover:text-gold transition-colors"
+              className="bg-transparent text-[10px] font-bold tracking-widest uppercase text-gold/60 focus:outline-none cursor-pointer hover:text-gold transition-colors hidden lg:block"
             >
               <option value="INR" className="bg-background">INR</option>
               <option value="USD" className="bg-background">USD</option>
@@ -138,15 +138,52 @@ const Navbar = () => {
               <Link
                 key={link.name}
                 href={link.href}
+                onClick={() => setIsMobileMenuOpen(false)}
                 className={cn(
                   "text-lg uppercase tracking-widest font-sans",
-                  link.highlight ? "text-gold font-semibold" : "text-foreground/80"
+                  link.highlight ? "text-gold font-bold" : "text-foreground"
                 )}
-                onClick={() => setIsMobileMenuOpen(false)}
               >
                 {link.name}
               </Link>
             ))}
+
+            <div className="pt-6 mt-6 border-t border-gold/10 flex flex-col space-y-6">
+              <div className="flex items-center justify-between">
+                <span className="text-xs uppercase tracking-[0.2em] text-foreground/40 font-bold">Preferences</span>
+                <div className="flex items-center space-x-4">
+                   <button
+                    onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                    className="p-2 transition-colors border border-gold/10 rounded-full"
+                  >
+                    {theme === 'dark' ? <Sun size={18} className="text-gold" /> : <Moon size={18} className="text-gold" />}
+                  </button>
+                  <select
+                    value={currency}
+                    onChange={(e) => setCurrency(e.target.value as any)}
+                    className="bg-transparent text-xs font-bold tracking-widest uppercase text-gold focus:outline-none"
+                  >
+                    <option value="INR" className="bg-background">INR</option>
+                    <option value="USD" className="bg-background">USD</option>
+                    <option value="AED" className="bg-background">AED</option>
+                    <option value="GBP" className="bg-background">GBP</option>
+                    <option value="EUR" className="bg-background">EUR</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div className="flex items-center justify-around py-4 bg-foreground/5 rounded-2xl border border-gold/10">
+                <Link href="/favorites" className="flex flex-col items-center space-y-2 group" onClick={() => setIsMobileMenuOpen(false)}>
+                  <Heart size={20} className="text-foreground/60 group-hover:text-gold transition-colors" />
+                  <span className="text-[10px] uppercase tracking-widest font-bold">Wishlist ({totalFavorites})</span>
+                </Link>
+                <div className="w-[1px] h-8 bg-gold/10" />
+                <Link href="/play" className="flex flex-col items-center space-y-2 group" onClick={() => setIsMobileMenuOpen(false)}>
+                  <Gamepad2 size={20} className="text-foreground/60 group-hover:text-gold transition-colors" />
+                  <span className="text-[10px] uppercase tracking-widest font-bold">Games</span>
+                </Link>
+              </div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
